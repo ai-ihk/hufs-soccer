@@ -1,12 +1,20 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { findProblems, resolveMatches } from "../lib/resolve.ts";
 import type { RawMatch, Team } from "../lib/types.ts";
 
 const json = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const teams: Team[] = json("../data/teams.json");
-const team = (id: string): Team => ({ id, name: id.toUpperCase(), goal: "골", lang: "ko" });
+const team = (id: string): Team => ({
+  id,
+  name: id.toUpperCase(),
+  short: id.toUpperCase(),
+  mark: id,
+  tone: "navy",
+  goal: "골",
+  lang: "ko",
+});
 const four = ["a", "b", "c", "d"].map(team);
 
 const bracket = (patch: Partial<RawMatch>[] = []): RawMatch[] => {
@@ -23,6 +31,16 @@ test("실제 데이터와 예시 데이터에 잘못 적힌 곳이 없다", () =
   for (const name of ["live", "example"]) {
     assert.deepEqual(findProblems(teams, json(`../data/${name}/matches.json`)), []);
     resolveMatches(teams, json(`../data/${name}/matches.json`));
+  }
+});
+
+test("모든 학과에 짧은 이름과 마크가 있다", () => {
+  for (const { id, short, flags, mark, tone } of teams) {
+    assert.ok(short, id);
+    if (!flags) assert.ok(mark && tone, id);
+    for (const code of flags ?? []) {
+      assert.ok(existsSync(new URL(`../public/flags/${code}.webp`, import.meta.url)), code);
+    }
   }
 });
 

@@ -3,7 +3,7 @@ import "wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css";
 import "./fonts/goal/goal.css";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Tabs } from "@/components/Tabs";
+import { Nav } from "@/components/Nav";
 import { live } from "@/lib/tournament";
 
 const { title } = live;
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko">
       <body>
-        <Tabs />
+        <Nav />
         {children}
         <footer className="credit">운영 {live.host}</footer>
       </body>

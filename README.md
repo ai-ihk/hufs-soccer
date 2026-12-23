@@ -11,15 +11,16 @@
 | --- | --- |
 | `/` | 날짜별 경기 일정과 결과 |
 | `/bracket` | 대진표 |
-| `/teams` | 참가 학과. 우리 학과를 고르면 그 학과 경기가 맨 앞에 나와요 |
-| `/match/경기id` | 경기 하나 |
+| `/following` | 팔로우한 학과와 모든 학과. 별을 누르면 그 학과 경기가 목록 맨 위에 나와요 |
+| `/match/경기id` | 경기 하나: 점수, 날짜, 장소, 두 팀이 올라온 길 |
+| `/team/학과id` | 학과 하나: 다음 경기와 지난 경기 |
 | `/example` | 가짜 대진과 점수로 채운 예시 화면. 검색에는 나오지 않아요 |
 
 ## 경기 넣기
 
 대회 정보는 `data` 폴더에만 있어요. 화면 코드는 건드리지 않아도 돼요.
 
-- `data/teams.json`: 참가 학과와, 그 학과 언어로 쓴 "골"
+- `data/teams.json`: 참가 학과. `short`는 좁은 곳에 쓰는 짧은 이름, `flags`는 마크에 쓸 국기, `mark`와 `tone`은 국기가 없는 과의 마크 글자와 색, `goal`은 그 학과 언어로 쓴 "골"
 - `data/live/tournament.json`: 대회 이름, 연도, 경기 시간(분)
 - `data/live/matches.json`: 실제 경기. 지금은 추첨 전이라 비어 있어요
 
@@ -44,6 +45,6 @@ npm install
 npm run dev
 ```
 
-## 글꼴
+## 글꼴과 국기
 
-Wanted Sans, Sofia Sans Extra Condensed, Noto Sans를 써요. 모두 SIL Open Font License예요.
+글꼴은 Wanted Sans, Sofia Sans Extra Condensed, Noto Sans(모두 SIL Open Font License), 국기는 flag-icons(MIT License)를 써요.

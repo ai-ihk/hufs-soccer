@@ -37,14 +37,21 @@ export function weekday(date: string) {
   return WEEKDAYS[new Date(`${date}T00:00:00Z`).getUTCDay()];
 }
 
+/** 4월 5일 (월) */
 export function longDate(date: string) {
   const [, month, day] = date.split("-").map(Number);
-  return `${month}월 ${day}일 ${weekday(date)}요일`;
+  return `${month}월 ${day}일 (${weekday(date)})`;
 }
 
-export function shortDate(date: string) {
-  const [, month, day] = date.split("-").map(Number);
-  return `${month}.${day}`;
+const dayNumber = (date: string) => Date.parse(`${date}T00:00:00Z`) / 86_400_000;
+
+/** 어제, 오늘, 내일. 그 밖에는 4월 7일 (수) */
+export function dayLabel(date: string, now: Now | null) {
+  const away = now ? dayNumber(date) - dayNumber(now.date) : NaN;
+  if (away === 0) return "오늘";
+  if (away === -1) return "어제";
+  if (away === 1) return "내일";
+  return longDate(date);
 }
 
 export type Phase = "done" | "live" | "waiting" | "upcoming" | "postponed";

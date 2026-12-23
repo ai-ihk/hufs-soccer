@@ -1,8 +1,17 @@
 export type RoundKey = "r64" | "r32" | "r16" | "qf" | "sf" | "third" | "final";
 
+export type Tone = "navy" | "gold" | "gray" | "silver";
+
 export type Team = {
   id: string;
   name: string;
+  /** 경기 목록처럼 좁은 곳에 쓰는 짧은 이름 */
+  short: string;
+  /** 동그란 마크에 쓸 국기 (public/flags). 두 나라 말을 배우는 과는 두 개 */
+  flags?: string[];
+  /** 국기가 없는 과의 마크에 쓸 글자와 색 */
+  mark?: string;
+  tone?: Tone;
   /** 그 학과 언어로 쓴 '골'. 언어 학과가 아니면 "골" */
   goal: string;
   /** goal 단어의 언어 코드 (예: de, fr, ko) */

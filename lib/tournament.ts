@@ -2,9 +2,11 @@ import exampleInfo from "@/data/example/tournament.json";
 import exampleMatches from "@/data/example/matches.json";
 import liveInfo from "@/data/live/tournament.json";
 import liveMatches from "@/data/live/matches.json";
-import teams from "@/data/teams.json";
+import teamList from "@/data/teams.json";
 import { resolveMatches } from "./resolve";
-import type { RawInfo, RawMatch, Tournament } from "./types";
+import type { RawInfo, RawMatch, Team, Tournament } from "./types";
+
+const teams = teamList as Team[];
 
 function build(base: Tournament["base"], info: RawInfo, raw: RawMatch[]): Tournament {
   return {
