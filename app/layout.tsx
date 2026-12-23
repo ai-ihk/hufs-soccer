@@ -6,16 +6,16 @@ import type { Metadata, Viewport } from "next";
 import { Tabs } from "@/components/Tabs";
 import { live } from "@/lib/tournament";
 
-const title = `${live.year} ${live.name}`;
-const description = `${live.host}가 전하는 ${live.name} 일정과 결과`;
+const { title } = live;
+const description = `${title} 경기 일정, 결과, 대진표`;
 
 export const metadata: Metadata = {
-  title: { default: title, template: `%s | ${live.name}` },
+  title: { default: title, template: `%s | ${title}` },
   description,
-  applicationName: live.name,
+  applicationName: title,
   appleWebApp: { capable: true, title: live.name, statusBarStyle: "black-translucent" },
   formatDetection: { telephone: false },
-  openGraph: { title, description, locale: "ko_KR", type: "website", siteName: live.name },
+  openGraph: { title, description, locale: "ko_KR", type: "website", siteName: title },
 };
 
 export const viewport: Viewport = {
@@ -31,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <Tabs />
         {children}
+        <footer className="credit">운영 {live.host}</footer>
       </body>
     </html>
   );

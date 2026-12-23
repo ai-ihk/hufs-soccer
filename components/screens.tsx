@@ -10,12 +10,12 @@ import { MatchPitch } from "./MatchPitch";
 import { MatchRow } from "./MatchRow";
 import { TeamWall } from "./TeamWall";
 
-function Masthead({ t, title }: { t: Tournament; title: string }) {
+function Masthead({ t, page }: { t: Tournament; page?: string }) {
   return (
     <header className="navy">
-      <div className="wrap masthead">
-        <p>{t.host}</p>
-        <h1>{title}</h1>
+      <div className={page ? "wrap masthead" : "wrap masthead masthead-home"}>
+        {page && <p>{t.title}</p>}
+        <h1>{page ?? t.title}</h1>
       </div>
     </header>
   );
@@ -44,7 +44,7 @@ function Waiting({
 export function HomeScreen({ t }: { t: Tournament }) {
   return (
     <>
-      <Masthead t={t} title={`${t.year} ${t.name}`} />
+      <Masthead t={t} />
       <main>
         {t.matches.length > 0 ? (
           <Fixtures t={t} />
@@ -70,7 +70,7 @@ export function HomeScreen({ t }: { t: Tournament }) {
 export function BracketScreen({ t }: { t: Tournament }) {
   return (
     <>
-      <Masthead t={t} title="대진표" />
+      <Masthead t={t} page="대진표" />
       <main>
         {t.matches.length > 0 ? (
           <Bracket t={t} />
@@ -90,7 +90,7 @@ export function BracketScreen({ t }: { t: Tournament }) {
 export function TeamsScreen({ t }: { t: Tournament }) {
   return (
     <>
-      <Masthead t={t} title="참가 학과" />
+      <Masthead t={t} page="참가 학과" />
       <main>
         <div className="navy">
           <p className="wrap intro">

@@ -3,9 +3,9 @@ import { live } from "@/lib/tournament";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${live.host} ${live.name}`,
+    name: live.title,
     short_name: live.name,
-    description: `${live.name} 일정과 결과`,
+    description: `${live.title} 경기 일정, 결과, 대진표`,
     lang: "ko",
     start_url: "/",
     display: "standalone",

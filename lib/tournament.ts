@@ -9,8 +9,8 @@ import type { RawInfo, RawMatch, Tournament } from "./types";
 function build(base: Tournament["base"], info: RawInfo, raw: RawMatch[]): Tournament {
   return {
     base,
+    title: `${info.year} ${info.name}`,
     name: info.name,
-    year: info.year,
     host: info.host,
     matchMinutes: info.matchMinutes,
     pretendNow: info.pretendNow ?? null,

@@ -66,8 +66,9 @@ export type Match = {
 export type Tournament = {
   /** 링크 앞에 붙는 주소. 예시 화면은 "/example" */
   base: "" | "/example";
+  /** 앱 이름으로도 쓰는 대회 이름. "2027 외대월드컵" */
+  title: string;
   name: string;
-  year: number;
   host: string;
   matchMinutes: number;
   pretendNow: string | null;
